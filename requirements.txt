@@ -1,0 +1,70 @@
+# Core Django
+Django==1.11.29
+python-dotenv==0.19.0
+
+# Database
+# SQLite3 is included with Python
+
+# Django packages (required for INSTALLED_APPS)
+django-filter==1.1.0
+django-model-utils==3.1.2
+django-notifications-hq==1.4.0
+django-autocomplete-light==3.8.2
+django-widget-tweaks==1.4.8
+django-tinymce==2.9.0
+django-fontawesome==0.3.1
+django-tagging==0.5.0
+
+# HTML parsing
+beautifulsoup4==4.6.0
+lxml==3.8.0
+html5lib==1.0.1
+
+# AWS/Cloud (optional - only if using AWS features)
+boto==2.49.0
+
+# Cryptography
+cryptography==2.9.2
+pyOpenSSL==19.1.0
+
+# HTTP/Networking
+requests==2.25.1
+urllib3==1.26.5
+ndg-httpsclient==0.5.1
+pyasn1==0.4.8
+
+# Utilities
+chardet==3.0.4
+pytz==2021.1
+six==1.15.0
+jsonfield==2.1.1
+
+# Excel (optional - only if processing Excel files)
+xlrd==1.2.0
+
+# Development tools (optional)
+ipython==5.10.0
+ipython-genutils==0.2.0
+prompt-toolkit==1.0.18
+Pygments==2.5.2  # Compatible with ipython 5.10.0
+traitlets==4.3.3
+pickleshare==0.7.5
+decorator==4.4.2
+simplegeneric==0.8.1
+wcwidth==0.2.5
+pexpect==4.8.0
+ptyprocess==0.7.0
+webencodings==0.5.1
+
+# Other utilities (optional)
+lockfile==0.12.2
+mechanize==0.4.7
+
+# NOTE: The following packages have compatibility issues with Python 3.14
+# They are commented out but were in the original requirements
+# Uncomment only if needed for specific features:
+# python-cloudfiles==1.7.10  # Has Python 3.14 compatibility issues
+# virtualenv==20.4.7  # Usually not needed in virtual environment
+# duplicity==0.8.20  # Backup tool, not needed for Django app
+# pyxdg==0.27  # Linux-specific, not needed on Windows
+# pygobject==3.36.0  # Linux-specific, not needed on Windows

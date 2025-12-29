@@ -1,0 +1,766 @@
+{% extends 'base5.html' %}
+{% load staticfiles %}
+{% block body %}
+<div class="container" style="background-color: white;">
+{% for single_item in property_list %}
+
+<div class="gap"></div>
+<ul class="booking-list">
+<li>
+  <div class="card" style="padding: 4px; border: 1px solid #e6e5e5; background-color: #ececea6e;">
+
+        <div class="row">
+            <div class="col-md-4 col-xs-12">
+
+
+              <div class="tabbable booking-details-tabbable" style="font-family: 'Alegreya Sans SC', sans-serif; font-size: 16px;">
+                  <ul class="nav nav-tabs" id="myTab">
+                      <li class="active"><a href="#tab-1" data-toggle="tab"><i class="fa fa-camera"></i><b>Photos</b></a>
+                      </li>
+                      <li><a href="#google-map-tab" data-toggle="tab"><i class="fa fa-map-marker"></i><b>On the Map</b></a>
+                      </li>
+
+                  </ul>
+                  <div class="tab-content">
+                      <div class="tab-pane fade in active" id="tab-1">
+
+                          <div class="fotorama" data-allowfullscreen="true" data-nav="thumbs">
+                            {% for item in single_item.Howdystaysimages.all %}
+                              <img src="{{item.image}}" alt="Image Alternative text" title="hotel PORTO BAY SERRA GOLF suite" />
+                            {% endfor %}
+
+                          </div>
+                      </div>
+                      <div class="tab-pane fade" id="google-map-tab">
+                          <div id="map-canvas" style="width:100%; height:500px;"></div>
+                      </div>
+
+
+                  </div>
+              </div>
+              <div class="panel panel-default" style="margin: 3px 3px 3px 3px;">
+                  <div class="panel-heading">
+                      <h4 class="panel-title" ><a data-toggle="collapse" data-parent="#accordion{{forloop.counter}}" href="#collapse-2{{forloop.counter}}" style="text-decoration: bold;"><i class="fa fa-sort-alpha-desc"></i>
+                        Description:</a></h4>
+                  </div>
+                  <div class="panel-collapse collapse" id="collapse-2{{forloop.counter}}">
+                      <div class="panel-body">{{single_item.property_description | safe}}</div>
+                  </div>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-xs-12">
+              <div class="row">
+                <div class="col-xs-12">
+
+                <h4 class="booking-item-title">{{single_item.title}} -  <span><small class="booking-item-last-booked">  from </small>Rs.</span><strong><span id="ticket_price-{{forloop.counter}}" style="font-size: 22px;" >{{single_item.price_per_room}}</span></strong> per room</h5>
+                  <p class="booking-item-address" style="font-size: 18px;">Location: <b>{{single_item.location}}</b> </p>
+                  <div class="row">
+                    <div class="col-xs-12">
+                      <strong>Inclusions:</strong><ul class="booking-item-features booking-item-features-rentals booking-item-features-sign" style="margin-bottom: 5px;">
+                        {% for inclusion in single_item.inclusions.all %}
+                        <li rel="tooltip" data-placement="top" title="{{inclusion.title}}"><img src="{{inclusion.icon.url}}" style="max-width: 40px; max-height: 40px;">
+                        </li>
+                        {% endfor %}
+
+                      </ul>
+                    </div>
+                  </div>
+
+
+                  <div class="row">
+                    <div class="col-xs-12">
+                      <div class="gap gap-small"></div>
+
+                  <h4 style="font-family: 'Acme', sans-serif;">Quick Add Ons</h4>
+
+                  <div class="booking-item-price-calc">
+                      <div class="row row-wrap" >
+
+                            {% for addon in single_item.Howdystaysaddons.all %}
+
+                              <div class="checkbox" style="padding-bottom:8px; padding-right: 10px;">
+                                <label for="cat_{{forloop.counter}}" class="container4" style="font-family: 'Alegreya Sans SC', sans-serif; font-size: 17px;">{{addon.title}}<span style="font-family: 'Alegreya Sans SC', sans-serif; font-size: 16px; float: right;"><b>₹ {{addon.price}}</b></span>
+                                  <input type="checkbox" id="cat_{{forloop.counter}}" value="cat_{{forloop.counter}}" price="{{addon.price}}" /><span class="checkmark"></span></label><br/>
+                                </div>
+                              {% endfor %}
+                              <ul class="list">
+                              <li>
+                                  <p>Equipment <span>Rs.<span id="total11-{{forloop.counter}}" data-value="0">0</span></span>
+                                  </p>
+                              </li>
+                              </ul>
+
+
+
+
+                      </div>
+                  </div>
+                </div>
+              </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-xs-12">
+                    <div class="panel-group">
+                    <div class="panel panel-default">
+                      <div class="panel-heading">
+                        <h4 class="panel-title">
+                          <a data-toggle="collapse" href="#collapse-{{forloop.counter}}"> <strong> Please Choose Meal Plan Type</strong></a>
+                        </h4>
+                      </div>
+                      <div id="collapse-{{forloop.counter}}" class="panel-collapse collapse">
+                        <div class="panel-body">
+                          <table class="table table-striped">
+                            <thead>
+                              <th colspan= "2"> Plan Choices</th>
+                              <th> Price per person</th>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td colspan="2"><label class="toggle radio"><input type="radio" name="toggle-{{forloop.counter}}" class="radio1-{{forloop.counter}}" value="{{single_item.ep_per_person}}" id="rd1"/><span class="label-text">No meal included</span></label></td>
+                                <td>Rs. {{single_item.ep_per_person}}</td>
+                              </tr>
+                              <tr>
+                                <td colspan="2">  <label class="toggle radio"><input type="radio" name="toggle-{{forloop.counter}}" class="radio1-{{forloop.counter}}" value="{{single_item.cp_per_person}}" id="rd1"><span class="label-text">Breakfast Only </span></label></td>
+                                <td>Rs. {{single_item.cp_per_person}}</td>
+                              </tr>
+                              <tr>
+                                <td colspan="2"><label class="toggle radio"><input type="radio" name="toggle-{{forloop.counter}}" class="radio1-{{forloop.counter}}" value="{{single_item.ap_per_person}}" id="rd1"><span class="label-text">Breakfast + Dinner</span></label>
+                                </td>
+                                <td>Rs. {{single_item.ap_per_person}}</td>
+                              </tr>
+                              <tr>
+                                <td colspan="2">  <label class="toggle radio-inline"><input type="radio" name="toggle-{{forloop.counter}}" class="radio1-{{forloop.counter}}" value="{{single_item.mapai_per_person}}" id="rd1"><span class="label-text">Breakfast + Lunch + Dinner</span></label></td>
+                                <td>Rs. {{single_item.mapai_per_person}}</td>
+                              </tr>
+                              <tr>
+                                <td colspan="2"><b>Plan extra </b></td>
+                                <td> Rs.<span id="price-{{forloop.counter}}">0</span> /night </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+
+              <div class="col-md-4 col-xs-12">
+                <br>
+
+                <div class="row">
+                  <div class="col-xs-12">
+
+                    <div class="booking-item-dates-change" style="padding-bottom: 1px;">
+                      <strong> Note : </strong>Drop Us your booking query and our team will contact you back.
+                        <div class="gap gap-small"></div>
+                        <form>
+
+                          {% csrf_token %}
+
+                                  <div class="row">
+                                    <div class="input-daterange" data-date-format="dd/mm/yyyy">
+                                      <div class="col-xs-12 col-md-6">
+                                    <div class="form-group form-group-icon-left"><i class="fa fa-calendar input-icon input-icon-hightlight"></i>
+                                        <label>Check In</label>
+                                        <input class="form-control" name="start" type="text" id="checkin-{{forloop.counter}}"/>
+                                    </div>
+                                  </div>
+                                  <div class="col-xs-12 col-md-6">
+                                    <div class="form-group form-group-icon-left"><i class="fa fa-calendar input-icon input-icon-hightlight"></i>
+                                        <label>Check Out</label>
+                                        <input class="form-control" name="end" type="text" id="checkout-{{forloop.counter}}"/>
+
+                                    </div>
+                                  </div>
+                                  </div>
+
+                                </div>
+
+                            <div class="row" style="margin-top: 0px;">
+                                <div class="col-md-6 col-xs-12" style="text-align: center;">
+                                  No. of People:<br>
+                                  <button id='button2' value= "-" class='minus-{{forloop.counter}}' />-</button>
+                                  <input type='text2' size='10' class='value' value='0' id="num-{{forloop.counter}}" oninput="calc_{{forloop.counter}}()"/>
+                                  <button id='button2' value='+' class='plus-{{forloop.counter}}' />+</button>
+                                  <p class="hide">Subtotal : <b>Rs.<span id="total-{{forloop.counter}}">0</span></b></p>
+
+                                </div>
+                                <div class="col-md-6 col-xs-12" style="text-align: center;">
+                                  No. of Rooms:<br>
+                                  <button id='button2' value= "-" class='minus2-{{forloop.counter}}' />-</button>
+                                  <input type='text2' size='10' class='value' value='0' id="num2-{{forloop.counter}}"/>
+                                  <button id='button2' value='+' class='plus2-{{forloop.counter}}' />+</button>
+
+
+
+
+                                </div>
+                              </div>
+
+                              <div class="row" style="margin-top: 10px;">
+                                <div class="col-md-12 col-xs-12">
+
+
+
+                                    <table class="table table-striped" style="margin: 20px;">
+                                    <thead>
+                                      <th colspan="2"></th>
+                                      <th>Price</th>
+                                    </thead>
+                                    <tbody>
+                                      <tr>
+                                        <td colspan="2">Base Room Rent :</td>
+                                        <td> Rs.<span id="total2-{{forloop.counter}}">0</span> /night</td>
+                                      </tr>
+
+
+
+                                      <tr>
+                                        <td colspan="2">Room Grand Total : </td>
+                                        <td>  Rs.<span id="pricetotal-{{forloop.counter}}">0</b></span> /night</td>
+                                      </tr>
+
+                                      <tr>
+                                        <td colspan="2">Equipment Total : </td>
+                                        <td>Rs.<span id="equipmentprice-{{forloop.counter}}">0</span></td>
+                                      </tr>
+                                      <tr>
+                                        <td colspan="2"> <b>Booking Total :</b></td>
+                                        <td style="color: red; font-size: 18px;">  Rs.<span id="bookingtotalprice-{{forloop.counter}}">0</span></td>
+                                    </tbody>
+                                  </table>
+
+
+                                  <div class="row" style="text-align:center;">
+                                    <span class="btn btn-md btn-primary"  data-toggle="modal" data-target="#myModal22{{single_item.id}}" style="background-color:#16a085; border-color:#16a085;">Send Enquiry<i class="fa fa-send-o"></i></span>
+                                    <span class="btn btn-primary" style="background-color:#orange; border-color:#orange;">Book Now<i class="fa fa-send-o"></i></span> <span class="btn btn- primary">
+                                  </div>
+
+                                </div>
+                              </div>
+                              </form>
+                              <div class="gap gap-small"></div>
+                          </div>
+                        </div>
+
+
+                    </div>
+
+                  </div>
+                </div>
+
+                </div>
+          </li>
+
+                                        <!-- ModalForm Sendenquiry-->
+
+                                        <div class="modal fade" id="myModal22{{single_item.id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                          <div class="modal-dialog">
+                                            <div class="modal-content">
+                                              <div class="modal-header">
+                                                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                                                <h4 class="modal-title" id="myModalLabel">Enquire for {{single_item.title|title}}
+
+
+                                                </h4>
+                                              </div>
+                                              <div class="modal-body">
+                                                <h4>Just fill in the following details and we'll get back to you.</h4>
+                                                <form method= "POST" action="">
+                                                  {% csrf_token %}
+                                                    <div class="form-group form-group-icon-left"><i class="fa fa-user input-icon input-icon-show"></i>
+                                                        <label>Full Name</label>
+                                                        <input class="form-control" name="user_activity" placeholder="e.g. John Doe" type="text" required/>
+                                                    </div>
+                                                    <div class="form-group form-group-icon-left"><i class="fa fa-envelope input-icon input-icon-show"></i>
+                                                        <label>Email</label>
+                                                        <input class="form-control" name="email_activity" placeholder="e.g. johndoe@gmail.com" type="email" required/>
+                                                    </div>
+                                                    <div class="form-group form-group-icon-left"><i class="fa fa-phone input-icon input-icon-show"></i>
+                                                        <label>Phone Number</label>
+                                                        <input class="form-control" name="phone_activity" placeholder="e.g. 88888885555-" type="text"/>
+                                                    </div>
+                                                    <div class="form-group form-group-icon-left"><i class="fa fa-lock input-icon input-icon-show"></i>
+                                                        <label>Your Query</label>
+
+                                                        <textarea class="form-control" name ="query_activity" rows="4" cols="65" placeholder="Ask anything and leave your tripping on us...." required>
+                                                        </textarea>
+                                                    </div>
+                                                    <input class="btn btn-primary" type="submit" value="Submit Query" />
+                                                </form>
+
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <!-- ModalForm -->
+
+{% endfor %}
+</div>
+                        <script type="text/javascript">
+
+                        var _total = 0;
+$('input[type="checkbox"]').change(function() {
+  if($(this).is(':checked')){
+  _total += parseFloat($(this).attr('price')) || 0;
+  }
+else{
+  _total -= parseFloat($(this).attr('price')) || 0;
+}
+document.getElementById("total11-1").innerHTML = _total;
+})
+
+
+                        $(document).ready(function () {
+                          var dt = new Date();
+
+                          Date.prototype.AddDays = function (days) {
+   days = parseInt(days, 10);
+   return new Date(this.valueOf() + 1000 * 60 * 60 * 24 * days);
+}
+
+
+                          var tom = dt.AddDays(1);
+
+                          $("#checkout-1").datepicker().datepicker("setDate", tom);
+
+                          $('#checkin-1').datepicker({
+                              format: "dd/mm/yyyy"
+                          }).on('change', function () {
+                              $('.datepicker').hide();
+                              calc_grand_room_total();
+                          });
+
+
+    $('#checkout-1').datepicker({
+        format: "dd/mm/yyyy"
+    }).on('change', function () {
+        $('.datepicker').hide();
+        calc_grand_room_total();
+    });
+});
+                        $(document).ready(function () {
+
+    $('#checkin-1').datepicker({
+        format: "dd/mm/yyyy",
+        autoclose: true
+    });
+
+    $('#checkout-1').datepicker({
+        format: "dd/mm/yyyy"
+    }).on('change', function () {
+        $('.datepicker').hide();
+    });
+});
+                        $('#total11-1').on('DOMSubtreeModified',function(){
+                          var noTickets = document.getElementById("num-1").value;
+                          var equipment_total = document.getElementById("total11-1").innerHTML.trim().split(' ')[0].toUpperCase();
+                          var equipment_count_total = parseFloat(noTickets) * parseFloat(equipment_total);
+                          document.getElementById("equipmentprice-1").innerHTML = equipment_count_total;
+                          calc_grand_room_total();
+
+                          })
+
+                        $(document).ready(function () {
+       $('.radio1-1').click(function () {
+         var noTickets = document.getElementById("num-1").value;
+         var priceperperson = $(this).val();
+         var total = parseFloat(noTickets)*parseFloat(priceperperson);
+         document.getElementById('price-1').innerHTML = total;
+         var room_rent = document.getElementById("total2-1").innerHTML;
+         var grand_total = parseFloat(room_rent) + parseFloat(total);
+         document.getElementById("pricetotal-1").innerHTML = grand_total;
+         calc_grand_room_total();
+       });
+
+       $('.radio1-2').click(function (){
+         var noTickets = document.getElementById("num-2").value;
+         var priceperperson = document.getElementById("num-1").value;;
+         var total = parseFloat(noTickets)*parseFloat(priceperperson);
+         document.getElementById('price-2').innerHTML = total;
+       });
+
+   });
+
+                        $('.minus-1, .plus-1').click(function (e) {
+                            e.preventDefault();
+                            var $input = $(this).siblings('.value');
+                            var val = parseInt($input.val(), 10);
+                            $input.val(val + ($(this).hasClass('minus-1') ? -1 : 1));
+                        });
+                        $('.minus-2, .plus-2').click(function (e) {
+                            e.preventDefault();
+                            var $input = $(this).siblings('.value');
+                            var val = parseInt($input.val(), 10);
+                            $input.val(val + ($(this).hasClass('minus-2') ? -1 : 1));
+                        });
+                        $('.minus-3, .plus-3').click(function (e) {
+                            e.preventDefault();
+                            var $input = $(this).siblings('.value');
+                            var val = parseInt($input.val(), 10);
+                            $input.val(val + ($(this).hasClass('minus-3') ? -1 : 1));
+                        });
+                        $('.minus-4, .plus-4').click(function (e) {
+                            e.preventDefault();
+                            var $input = $(this).siblings('.value');
+                            var val = parseInt($input.val(), 10);
+                            $input.val(val + ($(this).hasClass('minus-4') ? -1 : 1));
+                        });
+                        $('.minus-5, .plus-5').click(function (e) {
+                            e.preventDefault();
+                            var $input = $(this).siblings('.value');
+                            var val = parseInt($input.val(), 10);
+                            $input.val(val + ($(this).hasClass('minus-5') ? -1 : 1));
+                        });
+
+                        $('.minus2-1, .plus2-1').click(function (e) {
+                            e.preventDefault();
+                            var $input = $(this).siblings('.value');
+                            var val = parseInt($input.val(), 10);
+                            $input.val(val + ($(this).hasClass('minus2-1') ? -1 : 1));
+                        });
+                        $('.minus2-2, .plus2-2').click(function (e) {
+                            e.preventDefault();
+                            var $input = $(this).siblings('.value');
+                            var val = parseInt($input.val(), 10);
+                            $input.val(val + ($(this).hasClass('minus2-2') ? -1 : 1));
+                        });
+                      </script>
+                      <script type="text/javascript">
+
+                        $(".plus-1").mouseup(function() {
+                          calcadd_1();
+                          var noTickets = document.getElementById("num-1").value;
+                          var priceperperson = $("input:radio[name=toggle]:checked").val();
+                          var incr = 1;
+                          var no_count = parseFloat(noTickets) + parseFloat(incr);
+                          var total = parseFloat(priceperperson)*parseFloat(no_count);
+
+                          var room_rent = document.getElementById("total2-1").innerHTML;
+                          var grand_total = parseFloat(room_rent) + parseFloat(total);
+                          var equipment_total = document.getElementById("total11-1").innerHTML.trim().split(' ')[0].toUpperCase();
+                          var equipment_count_total = parseFloat(no_count) * parseFloat(equipment_total);
+
+                            if (!isNaN(total)) {
+                              document.getElementById('price-1').innerHTML = total;
+                          document.getElementById("pricetotal-1").innerHTML = grand_total;
+                          document.getElementById("equipmentprice-1").innerHTML = equipment_count_total;
+                          calc_grand_room_total();
+                        }
+                           else
+                           {
+                             document.getElementById('price-1').innerHTML = "0";
+                             document.getElementById("pricetotal-1").innerHTML = "0";
+                             document.getElementById("equipmentprice-1").innerHTML = equipment_count_total;
+
+                           }
+                              });
+                        $(".minus-1").mouseup(function() {
+                          calcsub_1();
+                          var noTickets = document.getElementById("num-1").value;
+                          var priceperperson = $("input:radio[name=toggle]:checked").val();
+                          var incr = -1;
+                          var no_count = parseFloat(noTickets) + parseFloat(incr);
+                          var total = parseFloat(priceperperson)*parseFloat(no_count);
+
+                          var room_rent = document.getElementById("total2-1").innerHTML;
+                          var grand_total = parseFloat(room_rent) + parseFloat(total);
+                          var equipment_total = document.getElementById("total11-1").innerHTML.trim().split(' ')[0].toUpperCase();
+                          var equipment_count_total = parseFloat(no_count) * parseFloat(equipment_total);
+                            if (!isNaN(total)) {
+                              document.getElementById('price-1').innerHTML = total;
+                          document.getElementById("pricetotal-1").innerHTML = grand_total;
+                          document.getElementById("equipmentprice-1").innerHTML = equipment_count_total;
+                          calc_grand_room_total();
+                        }
+                           else
+                           {
+                             document.getElementById('price-1').innerHTML = "0";
+                             document.getElementById("pricetotal-1").innerHTML = "0";
+                             document.getElementById("equipmentprice-1").innerHTML = equipment_count_total;
+
+                           }
+                        });
+                        $(".plus-2").mouseup(function() {
+                          calcadd_2();
+                              });
+                        $(".minus-2").mouseup(function() {
+                          calcsub_2();
+                              });
+                        $(".plus-3").mouseup(function() {
+                          calcadd_3();
+                              });
+                        $(".minus-3").mouseup(function() {
+                          calcsub_3();
+                              });
+                        $(".plus-4").mouseup(function() {
+                                calcadd_4();
+                                    });
+                        $(".minus-4").mouseup(function() {
+                          calcsub_4();
+                              });
+                                          $(".plus-5").mouseup(function() {
+                                            calcadd_5();
+                                                });
+                                          $(".minus-5").mouseup(function() {
+                                            calcsub_5();
+                                                });
+                                                $(".plus2-1").mouseup(function() {
+                                                  calcadd1_roomrentcount();
+                                                  calc_grand_room_total();
+                                                      });
+                                                $(".minus2-1").mouseup(function() {
+                                                  calcsub1_roomrentcount();
+                                                  calc_grand_room_total();
+                                                      });
+                        </script>
+
+                        <script type="text/javascript">
+                        function calc_grand_room_total()
+                        { var check_in = document.getElementById("checkin-1").value;
+                          var check_out = document.getElementById("checkout-1").value;
+                          var checkin = check_in.split('/')[0];
+                          var checkout = check_out.split('/')[0];
+                          var timeDiff = Math.abs(checkout-checkin);
+                          var diffDays = Math.ceil(timeDiff);
+                          var per_night_total = document.getElementById("pricetotal-1").innerHTML;
+                          var equipment_total = document.getElementById("equipmentprice-1").innerHTML;
+                          var booking_total = parseFloat(diffDays) * parseFloat(per_night_total) + parseFloat(equipment_total);
+                          document.getElementById("bookingtotalprice-1").innerHTML = booking_total;
+
+                        }
+
+
+                        function calc_1()
+                        {
+  var price = document.getElementById("ticket_price-1").innerHTML;
+  var noTickets = document.getElementById("num-1").value;
+  var total = parseFloat(price) * noTickets;
+  if (!isNaN(total))
+    document.getElementById("total-1").innerHTML = total;
+                        }
+                        function calc_roomrentadd1(){
+                        var price = document.getElementById("ticket_price-1").innerHTML;
+                        var people_count = document.getElementById("num-1").value;
+                        var room_count = (parseFloat(people_count) + 1)/3;
+                        var room_countround = Math.ceil(room_count);
+                        var roomrent_total = parseFloat(price) * room_countround;
+                          document.getElementById("num2-1").value = room_countround;
+                          document.getElementById("total2-1").innerHTML = roomrent_total;
+                        }
+                        function calcadd1_roomrentcount(){
+                          var room_count = document.getElementById("num2-1").value;
+                          var incr = 1;
+                          var room_count2 = parseFloat(room_count) + parseFloat(incr);
+                          var price = document.getElementById("ticket_price-1").innerHTML;
+                          var room_rent_total = parseFloat(room_count2) * parseFloat(price);
+                          document.getElementById("total2-1").innerHTML = room_rent_total;
+                          var plan_extra = document.getElementById("price-1").innerHTML;
+                          var grand_total = parseFloat(plan_extra) + parseFloat(room_rent_total);
+                          document.getElementById("pricetotal-1").innerHTML = grand_total;
+
+                        }
+
+                        function calcsub1_roomrentcount(){
+                          var room_count = document.getElementById("num2-1").value;
+                          var incr = -1;
+                          var room_count2 = parseFloat(room_count) + parseFloat(incr);
+                          var price = document.getElementById("ticket_price-1").innerHTML;
+                          var room_rent_total = parseFloat(room_count2) * parseFloat(price);
+                          document.getElementById("total2-1").innerHTML = room_rent_total;
+                          var plan_extra = document.getElementById("price-1").innerHTML;
+                          var grand_total = parseFloat(plan_extra) + parseFloat(room_rent_total);
+                          document.getElementById("pricetotal-1").innerHTML = grand_total;
+
+                        }
+
+                        function calc_roomrentsub1(){
+                        var price = document.getElementById("ticket_price-1").innerHTML;
+                        var people_count = document.getElementById("num-1").value;
+                        var room_count = (parseFloat(people_count) - 1)/3;
+                        var room_countround = Math.ceil(room_count);
+                        var roomrent_total = parseFloat(price) * room_countround;
+                          document.getElementById("num2-1").value = room_countround;
+                          document.getElementById("total2-1").innerHTML = roomrent_total;
+                        }
+
+                        function calcadd_1()
+                        {
+
+  var price = document.getElementById("ticket_price-1").innerHTML;
+  var noTickets = document.getElementById("num-1").value;
+  var inc = 1;
+  var finalamount = parseFloat(inc) + parseFloat(noTickets);
+  var total = parseFloat(price) * finalamount;
+
+  if (!isNaN(total))
+    document.getElementById("total-1").innerHTML = total;
+    calc_roomrentadd1();
+                        }
+
+
+
+                        function calcsub_1()
+                        {
+                          var inc = -1;
+  var price = document.getElementById("ticket_price-1").innerHTML;
+  var noTickets = document.getElementById("num-1").value;
+  var finalamount = parseFloat(noTickets) + parseFloat(inc);
+  var total = parseFloat(price) * (finalamount);
+  if (!isNaN(total))
+    document.getElementById("total-1").innerHTML = total;
+    calc_roomrentsub1();
+                        }
+                        function calcadd_2()
+                        {
+
+  var price = document.getElementById("ticket_price-2").innerHTML;
+  var noTickets = document.getElementById("num-2").value;
+  var inc = 1;
+  var finalamount = parseFloat(inc) + parseFloat(noTickets);
+  var total = parseFloat(price) * finalamount;
+
+  if (!isNaN(total))
+    document.getElementById("total-2").innerHTML = total;
+                        }
+                        function calcsub_2()
+                        {
+                          var inc = -1;
+  var price = document.getElementById("ticket_price-2").innerHTML;
+  var noTickets = document.getElementById("num-2").value;
+  var finalamount = parseFloat(noTickets) + parseFloat(inc);
+  var total = parseFloat(price) * (finalamount);
+  if (!isNaN(total))
+    document.getElementById("total-2").innerHTML = total;
+                        }
+                        function calcadd_3()
+                        {
+
+  var price = document.getElementById("ticket_price-3").innerHTML;
+  var noTickets = document.getElementById("num-3").value;
+  var inc = 1;
+  var finalamount = parseFloat(inc) + parseFloat(noTickets);
+  var total = parseFloat(price) * finalamount;
+
+  if (!isNaN(total))
+    document.getElementById("total-3").innerHTML = total;
+                        }
+                        function calcsub_3()
+                        {
+                          var inc = -1;
+  var price = document.getElementById("ticket_price-3").innerHTML;
+  var noTickets = document.getElementById("num-3").value;
+  var finalamount = parseFloat(noTickets) + parseFloat(inc);
+  var total = parseFloat(price) * (finalamount);
+  if (!isNaN(total))
+    document.getElementById("total-3").innerHTML = total;
+                        }
+                        function calcadd_4()
+                        {
+
+  var price = document.getElementById("ticket_price-4").innerHTML;
+  var noTickets = document.getElementById("num-4").value;
+  var inc = 1;
+  var finalamount = parseFloat(inc) + parseFloat(noTickets);
+  var total = parseFloat(price) * finalamount;
+
+  if (!isNaN(total))
+    document.getElementById("total-4").innerHTML = total;
+                        }
+                        function calcsub_4()
+                        {
+                          var inc = -1;
+  var price = document.getElementById("ticket_price-4").innerHTML;
+  var noTickets = document.getElementById("num-4").value;
+  var finalamount = parseFloat(noTickets) + parseFloat(inc);
+  var total = parseFloat(price) * (finalamount);
+  if (!isNaN(total))
+    document.getElementById("total-4").innerHTML = total;
+                        }
+
+
+
+
+
+
+
+
+
+
+
+                        function calc_1()
+                        {
+  var price = document.getElementById("ticket_price-1").innerHTML;
+  var noTickets = document.getElementById("num-1").value;
+  var total = parseFloat(price) * noTickets;
+  if (!isNaN(total))
+    document.getElementById("total-1").innerHTML = total;
+                        }
+
+                        function calc_2()
+                        {
+  var price = document.getElementById("ticket_price-2").innerHTML;
+  var noTickets = document.getElementById("num-2").value;
+  var total = parseFloat(price) * noTickets;
+  if (!isNaN(total))
+    document.getElementById("total-2").innerHTML = total;
+                        }
+
+                        function calc_3()
+                        {
+  var price = document.getElementById("ticket_price-3").innerHTML;
+  var noTickets = document.getElementById("num-3").value;
+  var total = parseFloat(price) * noTickets;
+  if (!isNaN(total))
+    document.getElementById("total-3").innerHTML = total;
+                        }
+                        function calc_4()
+                        {
+  var price = document.getElementById("ticket_price-1").innerHTML;
+  var noTickets = document.getElementById("num-1").value;
+  var total = parseFloat(price) * noTickets;
+  if (!isNaN(total))
+    document.getElementById("total-4").innerHTML = total;
+                        }
+                        function calc_5()
+                        {
+  var price = document.getElementById("ticket_price-5").innerHTML;
+  var noTickets = document.getElementById("num-5").value;
+  var total = parseFloat(price) * noTickets;
+  if (!isNaN(total))
+    document.getElementById("total-5").innerHTML = total;
+                        }
+
+                        </script>
+</div>
+{% include 'footer.html' %}
+
+<script src="{% static 'js/jquery.js' %}"></script>
+<script src="{% static 'js/bootstrap.js' %}"></script>
+<script src="{% static 'js/slimmenu.js' %}"></script>
+<script src="{% static 'js/bootstrap-datepicker.js' %}"></script>
+<script src="{% static 'js/bootstrap-timepicker.js' %}"></script>
+<script src="{% static 'js/nicescroll.js' %}"></script>
+<script src="{% static 'js/dropit.js' %}"></script>
+<script src="{% static 'js/ionrangeslider.js' %}"></script>
+<script src="{% static 'js/icheck.js' %}"></script>
+<script src="{% static 'js/fotorama.js' %}"></script>
+<script src="https://maps.googleapis.com/maps/api/js?v=3.exp&sensor=false"></script>
+<script src="{% static 'js/typeahead.js' %}"></script>
+<script src="{% static 'js/card-payment.js' %}"></script>
+<script src="{% static 'js/magnific.js' %}"></script>
+<script src="{% static 'js/owl-carousel.js' %}"></script>
+<script src="{% static 'js/fitvids.js' %}"></script>
+<script src="{% static 'js/tweet.js' %}"></script>
+<script src="{% static 'js/countdown.js' %}"></script>
+<script src="{% static 'js/gridrotator.js' %}"></script>
+<script src="{% static 'js/custom.js' %}"></script>
+{% endblock %}

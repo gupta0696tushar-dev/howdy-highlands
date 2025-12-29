@@ -1,0 +1,74 @@
+{% load staticfiles %}
+<div id="fb-root"></div>
+<script>
+    (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.0";
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+</script>
+<!-- /FACEBOOK WIDGET -->
+
+<div class="global-wrap">
+    <header id="main-header">
+        <div class="header-top">
+            <div class="container container">
+                <div class="row">
+                    <div class="col-md-3 col-xs-3">
+                        <a class="logo" href="{% url 'home' %}">
+                            <img src="{% static 'img/logo-invert.png' %}" alt="Image Alternative text" title="Image Title"  style="max-width:100%; height:auto; text-align:center;"/>
+                        </a>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="nav nav-fixed">
+                <ul class="slimmenu" id="slimmenu" >
+                    <li class="active"><a href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li><a href="{% url 'traveldiaries' %}">Travel Diaries</a>
+                    </li>
+                    <li><a href="{% url 'howdystays' %}">Howdy Stays</a>
+                    </li>
+                    <li><a href="{% url 'destination' %}">Destinations</a>
+                    <ul>
+
+                      <li><a href="{% url 'searchdestinationpage' id=1 %}">Goa Semester Party Break</a>
+                      </li>
+                      <li><a href="user-profile.html">Kasol Kheerganga Trek</a>
+                          <ul>
+                              <li><a href="user-profile.html">Kasol Kheerganga</a>
+                              </li>
+                              <li><a href="user-profile-photos.html">Photos</a>
+                              </li>
+                          </ul>
+                        </li>
+                        <li><a href="user-profile.html">McLeodganj Triund Trek</a>
+                        </li>
+                        <li><a href="user-profile.html">Rishikesh Adventures</a>
+                          <ul>
+                              <li><a href="user-profile.html">Kasol Kheerganga</a>
+                              </li>
+                              <li><a href="user-profile-photos.html">Photos</a>
+                              </li>
+                          </ul>
+                        </li>
+                        </ul>
+                        </li>
+                        <li><a href="{% url 'adventureactivity_list' %}">Adventures</a>
+
+                    </li>
+
+                    <li><a href="{% url 'aboutus' %}" style="color: white; background-color: #268aaf;">About Us </a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+</div>
